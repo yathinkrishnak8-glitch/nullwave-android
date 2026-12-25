@@ -57,8 +57,6 @@ Java_dev_nullwave_app_data_engine_LlamaNativeBridge_nativeLoadModel(
     llama_backend_init();
 
     llama_model_params mparams = llama_model_default_params();
-    mparams.use_mmap = true;
-    mparams.use_mlock = false;
     (void)noRepack;  // Managed via GGML CPU repack configuration on supported builds
 
     g_model = llama_model_load_from_file(path.c_str(), mparams);
@@ -158,7 +156,10 @@ Java_dev_nullwave_app_data_engine_LlamaNativeBridge_nativeGenerate(
     }
 
     llama_sampler* sampler = llama_sampler_chain_init(llama_sampler_chain_default_params());
-    llama_sampler_chain_add(sampler, llama_sampler_init_penalties(64, repeatPenalty, 0.0f, 0.0f));
+    llama_sampler_chain_add(
+        sampler,
+        llama_sampler_init_penalties(llama_vocab_n_tokens(vocab), 64, repeatPenalty, 0.0f, 0.0f)
+    );
     llama_sampler_chain_add(sampler, llama_sampler_init_top_p(topP, 1));
     llama_sampler_chain_add(sampler, llama_sampler_init_temp(temperature));
     llama_sampler_chain_add(sampler, llama_sampler_init_dist(LLAMA_DEFAULT_SEED));

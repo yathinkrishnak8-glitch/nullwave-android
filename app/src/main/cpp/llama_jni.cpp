@@ -149,7 +149,7 @@ Java_dev_nullwave_app_data_engine_LlamaNativeBridge_nativeGenerate(
     if (nTokens <= 0) return -3;
     tokens.resize(static_cast<size_t>(nTokens));
 
-    llama_kv_cache_clear(g_ctx);
+    llama_memory_clear(llama_get_memory(g_ctx), true);
 
     llama_batch batch = llama_batch_get_one(tokens.data(), nTokens);
     if (llama_decode(g_ctx, batch) != 0) {

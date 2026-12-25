@@ -34,10 +34,10 @@ jobs:
           yes | "$SDK_MANAGER" --licenses >/dev/null 2>&1 || true
           "$SDK_MANAGER" "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
 
-      - name: Fetch pinned llama.cpp for ARM64 JNI build
+      - name: Fetch llama.cpp for ARM64 JNI build (with LFM2/LFM2.5 support)
         run: |
           mkdir -p app/src/main/cpp/third_party
-          git clone --depth 1 --branch b4500 https://github.com/ggml-org/llama.cpp.git app/src/main/cpp/third_party/llama.cpp
+          git clone --depth 1 https://github.com/ggml-org/llama.cpp.git app/src/main/cpp/third_party/llama.cpp
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
